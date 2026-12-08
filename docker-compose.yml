@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: poslyon-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-poslyon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-poslyon_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-poslyon_cloud}
+      TZ: UTC
+      PGTZ: UTC
+    # Regla O-25 (POSLyon): Zona horaria UTC estricta en todas las sesiones
+    command: ["postgres", "-c", "timezone=UTC"]
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - poslyon_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-poslyon} -d ${POSTGRES_DB:-poslyon_cloud}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  poslyon_pgdata:
+    name: poslyon_pgdata

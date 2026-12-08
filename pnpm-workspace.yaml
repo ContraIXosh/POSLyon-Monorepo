@@ -1,0 +1,9 @@
+packages:
+  - 'libs/*'
+  - 'apps/*'
+
+allowBuilds:
+  '@swc/core': true
+  better-sqlite3: true
+  electron: true
+  esbuild: true

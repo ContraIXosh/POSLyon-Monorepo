@@ -1,0 +1,33 @@
+{
+  "name": "@poslyon/pos-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Terminal POS Desktop Local-First (Electron + React + Zustand + SQLite WAL)",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "pnpm build:renderer && pnpm build:electron",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "start:electron": "pnpm build && electron .",
+    "clean": "rm -rf dist dist-electron"
+  },
+  "dependencies": {
+    "@poslyon/domain-core": "workspace:*",
+    "better-sqlite3": "^11.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.0.3",
+    "vite": "^6.2.2"
+  }
+}
